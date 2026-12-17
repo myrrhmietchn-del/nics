@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Book for Nic</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --sage:#728d72;
+  --forest:#365843;
+  --mint:#e7f1df;
+  --paper:#fffaf0;
+  --gold:#c6a76a;
+}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Georgia,"Times New Roman",serif;
+  background:
+    radial-gradient(ellipse at 10% 10%,#fafff4,transparent 50%),
+    radial-gradient(ellipse at 90% 85%,#b6ceb0,transparent 55%),
+    #dcebd6;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:30px 14px;
+  color:var(--forest);
+}
+.scene{
+  position:relative;
+  width:100%;
+  max-width:620px;
+  text-align:center;
+}
+.eyebrow{
+  letter-spacing:4px;
+  font-size:11px;
+  text-transform:uppercase;
+  margin-bottom:22px;
+  color:#59745d;
+}
+.book{
+  width:100%;
+  max-width:480px;
+  min-height:480px;
+  margin:auto;
+  perspective:1200px;
+  position:relative;
+}
+.cover{
+  width:100%;
+  min-height:480px;
+  border-radius:7px 17px 17px 7px;
+  background:
+    repeating-linear-gradient(90deg,
+      transparent 0 8px,#ffffff09 9px 10px),
+    #739276;
+  border:9px solid #668669;
+  box-shadow:
+    inset 0 0 0 2px #c8d7af,
+    inset 0 0 0 13px #739276,
+    inset 0 0 0 15px #d1c590,
+    12px 15px 0 #b6b9a1,
+    16px 20px 25px #394c3940;
+  padding:35px 28px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  transition:transform .4s;
+}
+.cover:hover{transform:translateY(-5px)}
+.cover:focus-visible,.btn:focus-visible{
+  outline:3px solid #d6ab57;
+  outline-offset:5px;
+}
+.cover-inner{
+  border:1px solid #e4dcb1;
+  outline:1px solid #e4dcb1;
+  outline-offset:7px;
+  width:100%;
+  min-height:370px;
+  padding:35px 15px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:#fff9e9;
+}
+.ornament{
+  font-size:30px;
+  color:#e9d9a5;
+  margin:10px;
+}
+.cover h1{
+  font-weight:normal;
+  font-style:italic;
+  font-size:clamp(36px,8vw,55px);
+  line-height:1.15;
+  margin:15px 0;
+}
+.cover .subtitle{
+  font-size:13px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+.cover .from{
+  font-style:italic;
+  margin-top:30px;
+  font-size:17px;
+}
+.open-hint{
+  padding-top:25px;
+  font-size:15px;
+  font-style:italic;
+}
+.pages{
+  display:none;
+  position:relative;
+  min-height:480px;
+  padding:42px 38px 76px;
+  border-radius:5px 14px 14px 5px;
+  background:
+    repeating-linear-gradient(to bottom,
+      transparent 0 31px,#708a7110 32px),
+    var(--paper);
+  border-left:12px solid #afbda3;
+  box-shadow:
+    inset 8px 0 15px #9cae9c33,
+    4px 5px 0 #e6e2d1,
+    8px 9px 0 #cfcdbb,
+    12px 16px 25px #465d4650;
+  text-align:left;
+}
+.pages::after{
+  content:"";
+  position:absolute;
+  inset:18px 20px;
+  border:1px solid #c9d6bc;
+  pointer-events:none;
+}
+.pages.active{display:block}
+.page-art{
+  text-align:center;
+  color:#829a7e;
+  font-size:21px;
+  letter-spacing:10px;
+  margin-bottom:15px;
+}
+.chapter{
+  text-align:center;
+  text-transform:uppercase;
+  font-size:11px;
+  letter-spacing:3px;
+  color:#748b70;
+}
+.pages h2{
+  font-size:clamp(27px,6vw,38px);
+  font-style:italic;
+  font-weight:normal;
+  text-align:center;
+  margin:12px 0 22px;
+  color:#466d4b;
+}
+.page-text{
+  line-height:1.85;
+  font-size:clamp(15px,3.5vw,18px);
+  color:#4c5445;
+  white-space:normal;
+}
+.page-text p{margin:0 0 18px}
+.page-text p:first-child::first-letter{
+  font-size:1.5em;
+  color:#668468;
+}
+.signature{
+  text-align:right;
+  font-style:italic;
+  font-size:22px;
+  color:#688269;
+  margin-top:30px;
+}
+.page-number{
+  position:absolute;
+  bottom:40px;
+  left:0;
+  width:100%;
+  text-align:center;
+  font-size:12px;
+  color:#8c9580;
+}
+.controls{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:36px auto 10px;
+}
+.btn{
+  border:1px solid #7d9a7b;
+  border-radius:3px;
+  background:#f6faef;
+  color:#456746;
+  padding:12px 20px;
+  font-family:Georgia,serif;
+  font-size:15px;
+  cursor:pointer;
+  transition:background .2s,transform .2s;
+}
+.btn:hover:not(:disabled){
+  background:#d6e5cc;
+  transform:translateY(-2px);
+}
+.btn:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+.btn.primary{
+  background:#637f65;
+  color:white;
+}
+.btn.primary:hover{background:#456b4b}
+[hidden]{display:none!important}
+.flip{
+  animation:turn .45s ease both;
+  transform-origin:left center;
+}
+@keyframes turn{
+  0%{opacity:.45;transform:rotateY(-13deg) translateX(8px)}
+  100%{opacity:1;transform:rotateY(0) translateX(0)}
+}
+.footer-note{
+  font-size:13px;
+  color:#698268;
+  font-style:italic;
+  margin-top:22px;
+}
+@media(max-width:520px){
+  .cover,.book{min-height:430px}
+  .cover-inner{min-height:340px}
+  .pages{padding:34px 27px 74px;min-height:430px}
+  .pages::after{inset:12px}
+  .page-text{line-height:1.7}
+  .btn{padding:11px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<main class="scene">
+  <div class="eyebrow">A little birthday keepsake</div>
+
+  <div class="book" aria-label="Birthday storybook for Nic">
+    <div class="cover" id="cover" role="button"
+         tabindex="0" aria-label="Open the birthday book">
+      <div class="cover-inner">
+        <div class="ornament">❧</div>
+        <div class="subtitle">A birthday story</div>
+        <h1>Dearest<br>Nic's</h1>
+        <div class="ornament">✿</div>
+        <div class="subtitle">A new chapter begins</div>
+        <div class="from">With love, Myrrh</div>
+      </div>
+    </div>
+
+    <section class="pages" id="pages" aria-live="polite">
+      <div class="page-art" aria-hidden="true">❦ ✿ ❦</div>
+      <div class="chapter" id="chapter"></div>
+      <h2 id="pageTitle"></h2>
+      <div class="page-text" id="pageText"></div>
+      <div class="page-number" id="pageNumber"></div>
+    </section>
+  </div>
+
+  <p class="open-hint" id="hint">✿ Click the cover to begin reading ✿</p>
+
+  <div class="controls" id="controls" hidden>
+    <button type="button" class="btn" id="prevBtn">← Previous</button>
+    <button type="button" class="btn primary" id="nextBtn">Next Page →</button>
+    <button type="button" class="btn" id="closeBtn">Close Book</button>
+  </div>
+  <p class="footer-note">Made with love, for a wonderful friend.</p>
+</main>
+
+<script>
+const chapters = [
+  {
+    label: "Chapter One",
+    title: "A New Beginning",
+    paragraphs: [
+      "Dear Nic's,",
+      "Today is your day. As you finally start another chapter of your life, you will also have more time to go on adventures and explore different kinds of things, whether it be academics, hobbies, places, or perhaps discovering something you're deeply passionate about and giving it a try."
+    ]
+  },
+  {
+    label: "Chapter Two",
+    title: "Dreams & Stories",
+    paragraphs: [
+      "I hope you keep chasing your dreams and never lose your passion for the things you love, especially when it comes to literature.",
+       "May you always find what you're looking for and I hope it would always be worth reading and make you look forward to what more it has to offer"
+    ]
+  },
+  {
+    label: "Chapter Three",
+    title: "A Friendship to Treasure",
+    paragraphs: [
+      "Thank you for being my very first college BFF. Having you beside me during one of the lowest times of my life was such a blessing and privilege, and I will always be grateful for that.",
+      "Thank you for being my rant buddy, for listening and for giving me more things to look forward to."
+    ]
+  },
+  {
+    label: "Chapter Four",
+    title: "My Birthday Wish",
+    paragraphs: [
+      "Happy birthday, Nic's!",
+      "You deserve all the goodness the world has to offer. I hope you receive all the things you've prayed for and dreamed of, because you deserve each and every one of them.",
+    ],
+    signature: "With love, Myrrh"
+  }
+];
+
+const cover = document.getElementById("cover");
+const pages = document.getElementById("pages");
+const controls = document.getElementById("controls");
+const hint = document.getElementById("hint");
+const previous = document.getElementById("prevBtn");
+const next = document.getElementById("nextBtn");
+const close = document.getElementById("closeBtn");
+
+let currentPage = 0;
+
+function renderPage(){
+  const chapter = chapters[currentPage];
+  document.getElementById("chapter").textContent = chapter.label;
+  document.getElementById("pageTitle").textContent = chapter.title;
+
+  const text = document.getElementById("pageText");
+  text.replaceChildren();
+
+  chapter.paragraphs.forEach(paragraph=>{
+    const p = document.createElement("p");
+    p.textContent = paragraph;
+    text.appendChild(p);
+  });
+
+  if(chapter.signature){
+    const signature = document.createElement("div");
+    signature.className = "signature";
+    signature.textContent = chapter.signature;
+    text.appendChild(signature);
+  }
+
+  document.getElementById("pageNumber").textContent =
+    `${currentPage+1} / ${chapters.length}`;
+
+  previous.disabled = currentPage === 0;
+  next.textContent = currentPage === chapters.length-1
+    ? "Read Again ↻" : "Next Page →";
+
+  pages.classList.remove("flip");
+  void pages.offsetWidth;
+  pages.classList.add("flip");
+}
+
+function openBook(){
+  currentPage=0;
+  cover.hidden=true;
+  pages.classList.add("active");
+  controls.hidden=false;
+  hint.hidden=true;
+  renderPage();
+}
+
+function closeBook(){
+  pages.classList.remove("active");
+  controls.hidden=true;
+  cover.hidden=false;
+  hint.hidden=false;
+  cover.focus();
+}
+
+cover.addEventListener("click",openBook);
+cover.addEventListener("keydown",event=>{
+  if(event.key==="Enter" || event.key===" "){
+    event.preventDefault();
+    openBook();
+  }
+});
+
+previous.addEventListener("click",()=>{
+  if(currentPage>0){
+    currentPage--;
+    renderPage();
+  }
+});
+
+next.addEventListener("click",()=>{
+  currentPage = (currentPage+1)%chapters.length;
+  renderPage();
+});
+
+close.addEventListener("click",closeBook);
+</script>
+</body>
+</html>
